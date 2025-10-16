@@ -1,0 +1,66 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #101010;
+  color: #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+h1, h2 {
+  margin-bottom: 10px;
+}
+
+.calc {
+  background: #1d1d1d;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 300px;
+}
+
+input, select, button {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  width: 100%;
+}
+
+button {
+  background: #008cff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #00aaff;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 10px 0;
+  background: #1a1a1a;
+}
+
+th, td {
+  border: 1px solid #333;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+input[type="number"] {
+  width: 70px;
+  text-align: center;
+}
+
+.result-box {
+  background: #222;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
