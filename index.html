@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Obrażeń RPG</title>
+  <style>
+    body {
+      background: #f4f4f7;
+      font-family: system-ui, sans-serif;
+      padding: 2rem;
+    }
+    .calculator {
+      max-width: 500px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin-top: 0.75rem;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 1rem;
+      border: none;
+      border-radius: 6px;
+      background: #007aff;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fcc;
+    }
+    .result {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background: #f8f9fa;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>Kalkulator Obrażeń RPG</h2>
+
+    <label for="roll">Wynik rzutu (1–100)</label>
+    <input type="number" id="roll" min="1" max="100" value="42">
+
+    <label for="baseDamage">Obrażenia bazowe</label>
+    <input type="number" id="baseDamage" value="20">
+
+    <label for="damageType">Typ obrażeń</label>
+    <select id="damageType">
+      <option value="slashing">Tnące</option>
+      <option value="piercing">Kłute</option>
+      <option value="blunt">Obuchowe</option>
+    </select>
+
+    <button onclick="calculateDamage()">Oblicz</button>
+
+    <div id="result" class="result" style="display:none;"></div>
+  </div>
+
+  <script>
+    const hitLocations = [
+      { range: [1, 8], name: "Głowa" },
+      { range: [25, 75], name: "Tułów" },
+      { range: [9, 24], name: "Ręce" },
+      { range: [76, 100], name: "Nogi" }
+    ];
+
+    const multipliers = {
+      "Głowa": 2.0,
+      "Tułów": 1.0,
+      "Ręce": 0.5,
+      "Nogi": 0.5
+    };
+
+    const armor = {
+      "Głowa": { "piercing": 1, "energy": 1, "primitive": 1 },
+      "Tułów": { "piercing": 1, "energy": 1, "primitive": 1 },
+      "Ręce": { "piercing": 1, "energy": 1, "primitive": 1 },
+      "Nogi": { "piercing": 1, "energy": 1, "primitive": 1 }
+    };
+
+    function getHitLocation(roll) {
+      return hitLocations.find(loc => roll >= loc.range[0] && roll <= loc.range[1]).name;
+    }
+
+    function calculateDamage() {
+      const roll = parseInt(document.getElementById("roll").value);
+      const baseDamage = parseFloat(document.getElementById("baseDamage").value);
+      const type = document.getElementById("damageType").value;
+
+      if (isNaN(roll) || roll < 1 || roll > 100) {
+        alert("Podaj poprawny wynik rzutu (1–100).");
+        return;
+      }
+
+      const loc = getHitLocation(roll);
+      const mult = multipliers[loc];
+      const armorVal = armor[loc][type];
+      const multiplied = baseDamage * mult;
+      const finalDamage = Math.max(0, multiplied - armorVal);
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.style.display = "block";
+      resultDiv.innerHTML = `
+        <h3>🎯 Wynik</h3>
+        <p><b>Trafienie:</b> ${loc}</p>
+        <p><b>Mnożnik:</b> ×${mult}</p>
+        <p><b>Redukcja pancerza (${type}):</b> ${armorVal}</p>
+        <p><b>Obrażenia końcowe:</b> <span style="font-size:1.3em">${finalDamage.toFixed(1)}</span></p>
+      `;
+    }
+  </script>
+</body>
+</html>
